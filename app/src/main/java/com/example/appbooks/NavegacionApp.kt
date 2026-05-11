@@ -15,9 +15,9 @@ fun NavegacionApp() {
     //EL PADRE - aquí vive la lista, estado elevado
     val listaLibros = remember {
         mutableStateListOf(
-            Libro(1, "Cien años de soledad", "Gabriel García Márquez", "Realismo mágico", 1967, 12.99, "libro1"),
-            Libro(2, "El principito", "Antoine de Saint-Exupéry", "Fábula", 1943, 8.50, "libro2"),
-            Libro(3, "1984", "George Orwell", "Distopía", 1949, 10.00, "libro3")
+            Libro(1, "Cien años de soledad", "Gabriel García Márquez", "Realismo mágico", 1967, 12.99, "cienanossoledad"),
+            Libro(2, "El principito", "Antoine de Saint-Exupéry", "Fábula", 1943, 8.50, "elprincipito"),
+            Libro(3, "1984", "George Orwell", "Distopía", 1949, 10.00, "_984")
         )
     }
 
