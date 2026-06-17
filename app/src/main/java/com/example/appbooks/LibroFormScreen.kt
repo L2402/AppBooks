@@ -11,18 +11,19 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.appbooks.ui.theme.AppBooksTheme
+import androidx.compose.runtime.saveable.rememberSaveable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LibroFormScreen(
     onGuardar: (Libro) -> Unit  // Estado elevado - recibe acción del padre
 ) {
-    // Estado del formulario manejado con remember y mutableStateOf
-    var titulo by remember { mutableStateOf("") }
-    var autor by remember { mutableStateOf("") }
-    var genero by remember { mutableStateOf("") }
-    var anio by remember { mutableStateOf("") }
-    var precio by remember { mutableStateOf("") }
+    // Estado de UI usa rememberSaveable para sobrevivir rotacion
+    var titulo by rememberSaveable { mutableStateOf("") }
+    var autor by rememberSaveable { mutableStateOf("") }
+    var genero by rememberSaveable { mutableStateOf("") }
+    var anio by rememberSaveable { mutableStateOf("") }
+    var precio by rememberSaveable { mutableStateOf("") }
 
     Scaffold(
         topBar = {
