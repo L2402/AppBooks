@@ -30,8 +30,14 @@ fun NavegacionApp(
         }
         composable("formulario") {
             LibroFormScreen(
-                onGuardar = { libro ->
-                    libroViewModel.agregarLibro(libro)
+                uiState = uiState,
+                onTituloChange = { libroViewModel.actualizarTitulo(it) },
+                onAutorChange = { libroViewModel.actualizarAutor(it) },
+                onGeneroChange = { libroViewModel.actualizarGenero(it) },
+                onAnioChange = { libroViewModel.actualizarAnio(it) },
+                onPrecioChange = { libroViewModel.actualizarPrecio(it) },
+                onGuardar = {
+                    libroViewModel.agregarLibro()
                     navController.popBackStack()
                 }
             )

@@ -11,20 +11,18 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.appbooks.ui.theme.AppBooksTheme
-import androidx.compose.runtime.saveable.rememberSaveable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LibroFormScreen(
-    onGuardar: (Libro) -> Unit  // Estado elevado - recibe acción del padre
+    uiState: LibroUiState,
+    onTituloChange: (String) -> Unit,
+    onAutorChange: (String) -> Unit,
+    onGeneroChange: (String) -> Unit,
+    onAnioChange: (String) -> Unit,
+    onPrecioChange: (String) -> Unit,
+    onGuardar: () -> Unit
 ) {
-    // Estado de UI usa rememberSaveable para sobrevivir rotacion
-    var titulo by rememberSaveable { mutableStateOf("") }
-    var autor by rememberSaveable { mutableStateOf("") }
-    var genero by rememberSaveable { mutableStateOf("") }
-    var anio by rememberSaveable { mutableStateOf("") }
-    var precio by rememberSaveable { mutableStateOf("") }
-
     Scaffold(
         topBar = {
             TopAppBar(title = { Text("Nuevo Libro") })
@@ -39,33 +37,33 @@ fun LibroFormScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             TextField(
-                value = titulo,
-                onValueChange = { titulo = it },
+                value = uiState.nuevoLibroTitulo,
+                onValueChange = onTituloChange,
                 label = { Text("Título") },
                 modifier = Modifier.fillMaxWidth()
             )
             TextField(
-                value = autor,
-                onValueChange = { autor = it },
+                value = uiState.nuevoLibroAutor,
+                onValueChange = onAutorChange,
                 label = { Text("Autor") },
                 modifier = Modifier.fillMaxWidth()
             )
             TextField(
-                value = genero,
-                onValueChange = { genero = it },
+                value = uiState.nuevoLibroGenero,
+                onValueChange = onGeneroChange,
                 label = { Text("Género") },
                 modifier = Modifier.fillMaxWidth()
             )
             TextField(
-                value = anio,
-                onValueChange = { anio = it },
+                value = uiState.nuevoLibroAnio,
+                onValueChange = onAnioChange,
                 label = { Text("Año") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth()
             )
             TextField(
-                value = precio,
-                onValueChange = { precio = it },
+                value = uiState.nuevoLibroPrecio,
+                onValueChange = onPrecioChange,
                 label = { Text("Precio") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth()
@@ -74,18 +72,8 @@ fun LibroFormScreen(
             Button(
                 onClick = {
                     // Validación básica antes de guardar
-                    if (titulo.isNotBlank() && autor.isNotBlank()) {
-                        onGuardar(
-                            Libro(
-                                id = (0..9999).random(),
-                                titulo = titulo,
-                                autor = autor,
-                                genero = genero,
-                                anio = anio.toIntOrNull() ?: 0,
-                                precio = precio.toDoubleOrNull() ?: 0.0,
-                                imagenUrl = "libro_default"
-                            )
-                        )
+                    if (uiState.nuevoLibroTitulo.isNotBlank() && uiState.nuevoLibroAutor.isNotBlank()) {
+                        onGuardar()
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -100,6 +88,14 @@ fun LibroFormScreen(
 @Composable
 fun LibroFormScreenPreview() {
     AppBooksTheme {
-        LibroFormScreen(onGuardar = {})
+        LibroFormScreen(
+            uiState = LibroUiState(),
+            onTituloChange = {},
+            onAutorChange = {},
+            onGeneroChange = {},
+            onAnioChange = {},
+            onPrecioChange = {},
+            onGuardar = {}
+        )
     }
 }
